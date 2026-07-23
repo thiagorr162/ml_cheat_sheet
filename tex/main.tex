@@ -1,0 +1,2437 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{tikz}
+\usepackage{colortbl}
+
+\definecolor{navy}{HTML}{10243E}
+\definecolor{blue}{HTML}{3B82F6}
+\definecolor{cyan}{HTML}{38BDF8}
+\definecolor{offwhite}{HTML}{F8FAFC}
+
+\setbeamercolor{normal text}{fg=navy,bg=offwhite}
+\setbeamercolor{title}{fg=navy}
+\setbeamercolor{frametitle}{fg=navy,bg=offwhite}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{blue}$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{cyan}$\bullet$}
+
+\newcommand{\code}[1]{\texttt{\color{navy}\detokenize{#1}}}
+\newcommand{\sectioncover}[2]{
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[offwhite] (current page.south west) rectangle (current page.north east);
+      \fill[navy] (current page.south west) rectangle (current page.north east);
+      \fill[blue]
+        (current page.north west)
+        rectangle ([xshift=0.18cm]current page.south west);
+      \node[anchor=west,text=cyan]
+        at ([xshift=1.05cm,yshift=1.25cm]current page.west)
+        {\large Seção};
+      \node[anchor=west,text=offwhite]
+        at ([xshift=1.05cm,yshift=0.25cm]current page.west)
+        {\fontsize{34}{40}\selectfont\bfseries #1};
+      \fill[cyan]
+        ([xshift=1.05cm,yshift=-0.75cm]current page.west)
+        rectangle ++(2.2cm,2.5pt);
+      \node[anchor=west,text=offwhite!80]
+        at ([xshift=1.05cm,yshift=-1.25cm]current page.west)
+        {\large #2};
+    \end{tikzpicture}
+  \end{frame}
+}
+\newcommand{\subsectioncover}[2]{
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[offwhite] (current page.south west) rectangle (current page.north east);
+      \fill[navy]
+        (current page.north west)
+        rectangle ([xshift=1.15cm]current page.south west);
+      \fill[blue]
+        ([xshift=1.15cm]current page.north west)
+        rectangle ([xshift=1.30cm]current page.south west);
+      \fill[cyan!35]
+        ([xshift=-2.4cm,yshift=1.4cm]current page.south east)
+        circle (1.6cm);
+      \fill[blue!25]
+        ([xshift=-1.1cm,yshift=2.8cm]current page.south east)
+        circle (1.0cm);
+      \node[anchor=west,text=blue]
+        at ([xshift=2.15cm,yshift=1.10cm]current page.west)
+        {\large Subseção};
+      \node[anchor=west,text=navy]
+        at ([xshift=2.15cm,yshift=0.20cm]current page.west)
+        {\fontsize{28}{34}\selectfont\bfseries #1};
+      \fill[blue]
+        ([xshift=2.15cm,yshift=-0.65cm]current page.west)
+        rectangle ++(1.6cm,2.5pt);
+      \node[anchor=west,text=navy!70]
+        at ([xshift=2.15cm,yshift=-1.12cm]current page.west)
+        {\large #2};
+    \end{tikzpicture}
+  \end{frame}
+}
+
+\title{Ciências de Dados Cheat Sheet}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    % Fundo
+    \fill[offwhite] (current page.south west) rectangle (current page.north east);
+
+    % Faixa de destaque
+    \fill[navy]
+      (current page.north west)
+      rectangle ([xshift=1.15cm]current page.south west);
+    \fill[blue]
+      ([xshift=1.15cm]current page.north west)
+      rectangle ([xshift=1.30cm]current page.south west);
+
+    % Motivo gráfico: pontos conectados
+    \coordinate (a) at ([xshift=-3.5cm,yshift=1.5cm]current page.south east);
+    \coordinate (b) at ([xshift=-2.1cm,yshift=2.7cm]current page.south east);
+    \coordinate (c) at ([xshift=-4.7cm,yshift=3.4cm]current page.south east);
+    \coordinate (d) at ([xshift=-2.8cm,yshift=4.6cm]current page.south east);
+    \coordinate (e) at ([xshift=-1.0cm,yshift=5.1cm]current page.south east);
+
+    \draw[blue!35,line width=1.2pt] (a)--(b)--(d)--(c)--(a);
+    \draw[cyan!55,line width=1.2pt] (b)--(e)--(d);
+    \foreach \point/\size in {a/4,b/5,c/4,d/6,e/4}
+      \fill[blue] (\point) circle (\size pt);
+
+    % Título
+    \node[anchor=west,text=navy]
+      at ([xshift=2.15cm,yshift=0.35cm]current page.west)
+      {\fontsize{25}{30}\selectfont\bfseries Ciências de Dados Cheat Sheet};
+    \fill[blue]
+      ([xshift=2.15cm,yshift=-0.45cm]current page.west)
+      rectangle ++(2.2cm,2.5pt);
+  \end{tikzpicture}
+\end{frame}
+
+\sectioncover{Organização}{Ferramentas para manter o trabalho limpo e reproduzível}
+
+\subsectioncover{Git + GitHub}{Controle de versão e colaboração}
+
+\begin{frame}{Controle de versão: Git + GitHub}
+  \vspace{0.2cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Por que usar Git?}
+
+      \begin{itemize}
+        \item Salva versões do projeto ao longo do tempo.
+        \item Permite voltar atrás sem perder tudo.
+        \item Facilita experimentar ideias em branches.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Por que usar GitHub?}
+
+      \begin{itemize}
+        \item Guarda o código na nuvem.
+        \item Facilita colaboração e revisão.
+        \item Ajuda a compartilhar projetos e portfólios.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Ideia principal}
+    Git registra a história do projeto; GitHub hospeda essa história online.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Git + GitHub: comandos básicos}
+  \vspace{0.1cm}
+  \small
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Começar e salvar}
+
+      \begin{itemize}
+        \item \code{git init}: inicia o repositório.
+        \item \code{git status}: mostra o que mudou.
+        \item \code{git add arquivo.py}: seleciona um arquivo.
+        \item \code{git commit -m "msg"}: salva uma versão.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Sincronizar e organizar}
+
+      \begin{itemize}
+        \item \code{git diff}: mostra detalhes das mudanças.
+        \item \code{git log}: mostra o histórico.
+        \item \code{git push}: envia para o GitHub.
+        \item \code{git pull}: baixa atualizações.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Fluxo básico}
+    Editar $\rightarrow$ \code{git status} $\rightarrow$ \code{git add arquivo.py} $\rightarrow$ \code{git commit -m "msg"} $\rightarrow$ \code{git push}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Git: branches e versões antigas}
+  \vspace{0.1cm}
+  \small
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Trabalhar em paralelo}
+
+      \begin{itemize}
+        \item \code{git branch}: lista branches.
+        \item \code{git branch teste}: cria uma branch.
+        \item \code{git checkout teste}: troca de branch.
+        \item \code{git checkout main}: volta para a principal.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Recuperar uma versão}
+
+      \begin{itemize}
+        \item \code{git log}: acha o código do commit.
+        \item \code{git checkout abc123}: olha uma versão antiga.
+        \item \code{git checkout main}: volta para o presente.
+        \item \code{git restore --source abc123 arquivo.py}: recupera um arquivo.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Cuidado}
+    Evite comandos destrutivos no começo. Primeiro olhe o histórico, depois recupere só o arquivo necessário.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Git: cuidado com \code{git add .}}
+  \vspace{0.2cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Por que evitar o ponto?}
+
+      \begin{itemize}
+        \item Ele adiciona tudo que mudou.
+        \item Pode incluir arquivos temporários.
+        \item Pode vazar dados, senhas ou saídas grandes.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Melhor hábito}
+
+      \begin{itemize}
+        \item Use \code{git status} antes.
+        \item Use \code{git diff} para revisar.
+        \item Adicione arquivos pelo nome.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Regra prática}
+    Commit bom é pequeno e intencional: só entra o que você realmente quer salvar.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Git: o papel do \code{.gitignore}}
+  \vspace{0.1cm}
+  \small
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{O que é?}
+
+      \begin{itemize}
+        \item Lista arquivos que o Git deve ignorar.
+        \item Evita commitar lixo local.
+        \item Protege o repositório de arquivos grandes.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Comum em Python/ML}
+
+      \begin{itemize}
+        \item \code{__pycache__/} e \code{*.pyc}
+        \item \code{.venv/} e arquivos \code{.env}
+        \item \code{.ipynb_checkpoints/}
+        \item \code{data/}, \code{models/}, \code{checkpoints/}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Ideia principal}
+    Código e configuração entram no Git; arquivos gerados, secretos e muito grandes ficam fora.
+  \end{block}
+\end{frame}
+
+\subsectioncover{\code{uv}}{Ambiente e dependências do projeto}
+
+\begin{frame}{Gerenciamento de pacotes: \code{uv}}
+  \vspace{0.2cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Por que usar \code{uv} e não \code{pip}?}
+
+      \begin{itemize}
+        \item Mais rápido para instalar e resolver dependências.
+        \item Cria e gerencia ambientes virtuais.
+        \item Mantém o projeto mais reproduzível.
+        \item Evita conflitos comuns de \code{pip} instalado no usuário.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Comandos básicos}
+
+      \begin{itemize}
+        \item \code{uv init}: cria um projeto Python.
+        \item \code{uv add numpy}: adiciona uma dependência.
+        \item \code{uv sync}: instala o ambiente do projeto.
+        \item \code{uv run python -m src.models.rf}: roda no ambiente.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{\code{pyproject.toml}}
+    Arquivo central do projeto: guarda metadados, versão do Python e dependências.
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Exemplo de \code{pyproject.toml}}
+  \vspace{0.1cm}
+  \tiny
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.52\textwidth}
+\begin{verbatim}
+[project]
+name = "meu-projeto"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "pandas",
+  "scikit-learn",
+]
+\end{verbatim}
+    \end{column}
+
+    \begin{column}{0.43\textwidth}
+      \textbf{Seções principais}
+
+      \begin{itemize}
+        \item \code{[project]}: nome, versão e metadados.
+        \item \code{requires-python}: versão esperada do Python.
+        \item \code{dependencies}: pacotes usados pelo projeto.
+        \item O \code{uv.lock}: trava versões instaladas.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Ideia principal}
+    O \code{pyproject.toml} descreve o ambiente; \code{uv sync} monta e \code{uv run} usa esse ambiente.
+  \end{block}
+\end{frame}
+
+\subsectioncover{Organização de Pastas}{Código separado dos arquivos gerados}
+
+\begin{frame}[fragile]{Organização de pastas: exemplo}
+  \vspace{0.1cm}
+  \scriptsize
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.50\textwidth}
+\begin{verbatim}
+meu-projeto/
+  pyproject.toml
+  uv.lock
+  .gitignore
+  README.md
+
+  src/
+    data/
+      generate_sintetic_data.py
+      process.py
+    models/
+      rf.py
+    eval/
+      metrics.py
+    utils/
+      files.py
+
+  data/
+  models/
+  reports/
+\end{verbatim}
+    \end{column}
+
+    \begin{column}{0.45\textwidth}
+      \textbf{Ideia}
+
+      \begin{itemize}
+        \item \code{src/}: código do projeto.
+        \item \code{src/data/}: preparação dos dados.
+        \item \code{src/models/}: treino dos modelos.
+        \item \code{src/eval/}: métricas e avaliação.
+        \item \code{src/utils/}: funções compartilhadas.
+        \item Pastas fora de \code{src/}: outputs gerados.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+\begin{frame}{Organização de pastas: fluxo do pipeline}
+  \vspace{0.2cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Etapas}
+
+      \begin{itemize}
+        \item \code{src/data/process.py}: lê dados brutos.
+        \item Salva dados tratados em \code{data/}.
+        \item \code{src/models/rf.py}: lê \code{data/}.
+        \item Salva modelos em \code{models/}.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Depois do modelo}
+
+      \begin{itemize}
+        \item \code{src/eval/metrics.py}: lê dados e modelo.
+        \item Calcula métricas de avaliação.
+        \item Salva tabelas e figuras em \code{reports/}.
+        \item Cada etapa recebe inputs e salva outputs.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Fluxo}
+    \code{src/data} $\rightarrow$ \code{data/} $\rightarrow$ \code{src/models} $\rightarrow$ \code{models/} $\rightarrow$ \code{src/eval} $\rightarrow$ \code{reports/}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Organização de pastas: o que vai para o Git?}
+  \vspace{0.2cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Versionar}
+
+      \begin{itemize}
+        \item \code{src/}
+        \item \code{pyproject.toml}
+        \item \code{uv.lock}
+        \item \code{.gitignore}
+        \item \code{README.md}
+        \item Arquivos pequenos de configuração.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Não versionar}
+
+      \begin{itemize}
+        \item Dados gerados em \code{data/}.
+        \item Modelos salvos em \code{models/}.
+        \item Figuras e relatórios grandes.
+        \item Cache, checkpoints e arquivos temporários.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Ideia principal}
+    Git guarda a receita. Os artefatos grandes ou gerados devem ser reconstruíveis pela receita.
+  \end{block}
+\end{frame}
+
+\subsectioncover{Scripts}{Execução, argumentos e funções reutilizáveis}
+
+\begin{frame}{Scripts: rodar da raiz}
+  \vspace{0.2cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Regra}
+
+      \begin{itemize}
+        \item Abra o terminal na raiz do projeto.
+        \item Rode scripts com \code{uv run}.
+        \item Use \code{python -m} para módulos em \code{src/}.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Por que isso ajuda?}
+
+      \begin{itemize}
+        \item Caminhos relativos ficam previsíveis.
+        \item Imports do projeto funcionam melhor.
+        \item O ambiente vem do \code{pyproject.toml}.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Exemplo}
+    \code{uv run python -m src.models.rf}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Scripts: o que faz \code{-m}?}
+  \vspace{0.2cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Sem \code{-m}}
+
+      \begin{itemize}
+        \item \code{python src/models/rf.py}
+        \item Roda um arquivo pelo caminho.
+        \item É simples, mas imports do projeto podem ficar chatos.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Com \code{-m}}
+
+      \begin{itemize}
+        \item \code{python -m src.models.rf}
+        \item Roda um módulo Python.
+        \item Ajuda a importar funções de \code{src/utils/}.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Regra}
+    Rode da raiz do projeto: \code{uv run python -m src.models.rf}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Scripts: argumentos com \code{argparse}}
+  \vspace{0.2cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Por que usar?}
+
+      \begin{itemize}
+        \item Evita editar o código para cada teste.
+        \item Deixa inputs e outputs explícitos.
+        \item Facilita repetir experimentos.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Exemplos}
+
+      \begin{itemize}
+        \item \code{--input data/raw.csv}
+        \item \code{--output reports/metrics.json}
+        \item \code{--seed 42}
+        \item \code{--n-estimators 200}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Exemplo}
+    \code{uv run python -m src.models.rf --n-estimators 200 --max-depth 6}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Scripts: salvar modelos com \code{pickle}}
+  \vspace{0.2cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{No treino}
+
+      \begin{itemize}
+        \item Treina o modelo em \code{src/models/rf.py}.
+        \item Salva o objeto Python em \code{models/rf.pkl}.
+        \item Usa \code{pickle.dump}.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Na avaliação}
+
+      \begin{itemize}
+        \item Lê o modelo salvo em \code{src/eval/metrics.py}.
+        \item Usa \code{pickle.load}.
+        \item Calcula métricas e salva em \code{reports/}.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Cuidado}
+    Arquivos \code{.pkl} são artefatos gerados: normalmente ficam fora do Git.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Scripts: \code{utils/} e imports}
+  \vspace{0.2cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Para que serve \code{utils/}?}
+
+      \begin{itemize}
+        \item Guarda funções usadas em várias etapas.
+        \item Evita copiar e colar código.
+        \item Exemplo: salvar JSON e pickle.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Como chamar?}
+
+      \begin{itemize}
+        \item \code{src/utils/files.py}: funções de arquivo.
+        \item \code{from src.utils.files import save_json}
+        \item Rode com \code{python -m} da raiz.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Estilo dos scripts}
+    Eu prefiro: scripts lineares, rodando de cima a baixo, sem \code{if __name__}.
+  \end{block}
+\end{frame}
+
+\sectioncover{Fundamentos de ML}{Conceitos essenciais para treinar e avaliar modelos}
+
+\subsectioncover{Conceitos básicos}{Entradas e respostas usadas no aprendizado}
+
+\begin{frame}{Banco de dados}
+  \vspace{0.2cm}
+
+  \begin{block}{O que temos?}
+    Um banco de dados é formado por pares:
+
+    \[
+      (X_1, y_1), (X_2, y_2), \ldots, (X_n, y_n)
+    \]
+  \end{block}
+
+  \begin{itemize}
+    \item \code{X}: variáveis de entrada, features ou atributos.
+    \item Ex.: \(X_i = (\text{idade}, \text{renda}, \text{área})\), geralmente um vetor.
+    \item \code{y}: variável resposta, alvo ou label.
+    \item Assumimos que os pares são i.i.d.: independentes e com a mesma distribuição.
+    \item Em geral, pensamos que os dados vêm de uma distribuição desconhecida \(\mathbb{P}\).
+  \end{itemize}
+
+  \vfill
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Regressão}
+
+      \begin{itemize}
+        \item \code{y} é real.
+        \item Ex.: preço, temperatura, demanda.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Classificação}
+
+      \begin{itemize}
+        \item \code{y} é discreto.
+        \item Ex.: classe, categoria, aprovado/reprovado.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivo do aprendizado}
+  \vspace{0.2cm}
+
+  \begin{block}{O que queremos aprender?}
+    A partir dos dados, queremos aprender uma função \(g\) tal que:
+
+    \[
+      g(X) \approx y
+    \]
+  \end{block}
+
+  \begin{itemize}
+    \item \(g(X)\) é a predição feita pelo modelo para as entradas \(X\).
+    \item \(y\) é a resposta observada que queremos prever.
+    \item A noção de \(\approx\) é definida por uma função de perda.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Função de perda}
+  \vspace{0.1cm}
+
+  \begin{block}{Risco populacional}
+    Uma função de perda \(\ell\) mede o erro de uma predição. Buscamos uma função \(g\)
+    que minimize a perda esperada \(\mathbb{E}[\ell(g(X), Y)]\).
+  \end{block}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Perda quadrática}
+
+      \[
+        \mathcal{L}_{\mathrm{quad}}(g)
+        = \mathbb{E}\left[(g(X)-Y)^2\right]
+      \]
+
+      \begin{itemize}
+        \item Captura fortemente erros grandes; o ótimo prevê a média condicional.
+        \item Vantagem: é suave e conveniente para otimização.
+        \item Desvantagem: é sensível a outliers.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Perda absoluta}
+
+      \[
+        \mathcal{L}_{\mathrm{abs}}(g)
+        = \mathbb{E}\left[\lvert g(X)-Y \rvert\right]
+      \]
+
+      \begin{itemize}
+        \item Captura o erro típico; o ótimo prevê a mediana condicional.
+        \item Vantagem: é mais robusta a outliers.
+        \item Desvantagem: não é diferenciável no erro zero.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Perdas para classificação binária}
+  \vspace{0.1cm}
+
+  \begin{block}{Cenário}
+    Para \(Y \in \{0,1\}\), podemos interpretar \(g(X)\in[0,1]\) como a probabilidade
+    prevista de \(Y=1\). Com limiar \(0.5\), \(\widehat{Y}_g(X)=1\) quando \(g(X)\geq 0.5\).
+  \end{block}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Perda 0--1}
+
+      \[
+        \mathcal{L}_{0\text{-}1}(g)
+        = \mathbb{P}\left(\widehat{Y}_g(X)\neq Y\right)
+      \]
+
+      \begin{itemize}
+        \item Mede diretamente a proporção de classificações erradas.
+        \item Útil para avaliar o modelo após escolher um limiar.
+        \item Não é adequada para treinar: não é suave nem diferenciável.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Entropia cruzada binária}
+
+      \[
+        \begin{aligned}
+          \mathcal{L}_{\mathrm{BCE}}(g)
+          &= \mathbb{E}\left[-Y\log g(X)\right. \\
+          &\qquad \left.{}-(1-Y)\log(1-g(X))\right]
+        \end{aligned}
+      \]
+
+      \begin{itemize}
+        \item Penaliza previsões confiantes que estão erradas.
+        \item Captura a qualidade das probabilidades previstas.
+        \item É diferenciável e é a escolha usual para treinar classificadores binários.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{O que cada perda considera ótimo?}
+  \vspace{0.1cm}
+
+  \begin{block}{Ótimo populacional}
+    Se pudéssemos minimizar o risco populacional sobre todas as funções possíveis,
+    cada perda levaria a uma predição ótima diferente.
+  \end{block}
+
+  \centering
+  \small
+  \begin{tabular}{l c l}
+    \textbf{Perda} & \textbf{Predição ótima \(g^*(X)\)} & \textbf{O que ela captura} \\
+    \hline
+    Quadrática & \(\mathbb{E}[Y\mid X]\) & Média condicional de \(Y\) \\
+    Absoluta & \(\operatorname{med}(Y\mid X)\) & Mediana condicional de \(Y\) \\
+    \(0\)--\(1\) & \(\arg\max_{c\in\{0,1\}}\mathbb{P}(Y=c\mid X)\) & Classe mais provável \\
+    Entropia cruzada & \(\mathbb{P}(Y=1\mid X)\) & Probabilidade condicional de \(Y=1\) \\
+  \end{tabular}
+
+  \vfill
+
+  \begin{block}{Objetivo dos modelos de ML}
+    Como \(\mathbb{P}\) é desconhecida, um modelo de ML aprende uma aproximação de
+    \(g^*\) a partir da amostra. A perda escolhida define qual noção de “melhor” queremos aproximar.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Da população à amostra}
+  \vspace{0.1cm}
+
+  \begin{block}{O que não conhecemos?}
+    Na prática, não conhecemos a distribuição \(\mathbb{P}\) nem as expectativas
+    populacionais. Temos apenas uma amostra finita de dados.
+  \end{block}
+
+  Para simplificar, a partir daqui assumiremos a perda quadrática.
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Conjunto de treino}
+
+      Usamos os dados de treino para ajustar a função \(g\), minimizando a perda empírica:
+
+      \[
+        \widehat{g} = \arg\min_g
+        \frac{1}{n_{\mathrm{tr}}}
+        \sum_{i\in\mathrm{tr}} (g(X_i)-y_i)^2
+      \]
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Conjunto de calibração}
+
+      Reservamos outro conjunto para avaliar o modelo e escolher decisões, como
+      hiperparâmetros ou limiares.
+
+      \[
+        \widehat{R}_{\mathrm{cal}}(g)
+        = \frac{1}{n_{\mathrm{cal}}}
+        \sum_{i\in\mathrm{cal}} (g(X_i)-y_i)^2
+      \]
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Lei dos grandes números}
+    Quando \(n_{\mathrm{cal}}\) cresce, \(\widehat{R}_{\mathrm{cal}}(g)\) se aproxima do
+    risco populacional \(R(g)=\mathbb{E}[(g(X)-Y)^2]\).
+  \end{block}
+\end{frame}
+
+\begin{frame}{Split: treino, calibração e teste}
+  \vspace{0.1cm}
+
+  \begin{block}{Regra principal}
+    Dividimos os dados em conjuntos disjuntos. Cada conjunto tem uma função diferente;
+    o conjunto de teste deve permanecer intocado até o fim.
+  \end{block}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.30\textwidth}
+      \textbf{Treino}
+
+      \small
+      \begin{itemize}
+        \item Ajusta os parâmetros de \(g\).
+        \item Minimiza a perda empírica.
+        \item É usado repetidamente durante o ajuste.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.30\textwidth}
+      \textbf{Calibração}
+
+      \small
+      \begin{itemize}
+        \item Compara modelos e hiperparâmetros.
+        \item Escolhe transformações, limiares e parada antecipada.
+        \item Também é chamado de conjunto de validação.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.30\textwidth}
+      \textbf{Teste}
+
+      \small
+      \begin{itemize}
+        \item Avalia o modelo final, após todas as escolhas.
+        \item Estima o desempenho fora da amostra.
+        \item Não deve orientar decisões de modelagem.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \small\textbf{Fluxo:} treino \(\rightarrow\) calibração \(\rightarrow\) modelo final
+  \(\rightarrow\) teste. Consultar o teste antes da hora torna a avaliação otimista.
+\end{frame}
+
+\begin{frame}{Exemplo: escolha do modelo}
+  \vspace{0.1cm}
+
+  \begin{block}{Candidatos}
+    Suponha que, após treinar cada candidato, medimos a perda quadrática média no
+    conjunto de calibração. Menor valor é melhor.
+  \end{block}
+
+  \centering
+  \small
+  \begin{tabular}{l l c}
+    \textbf{Modelo} & \textbf{Hiperparâmetros} & \(\widehat{R}_{\mathrm{cal}}\) \\
+    \hline
+    Floresta aleatória & \(\texttt{max\_depth}=5\) & \(0.24\) \\
+    Floresta aleatória & \(\texttt{max\_depth}=15\) & \(0.21\) \\
+    Rede neural & \(32\) neurônios, \(\texttt{lr}=10^{-3}\) & \(0.20\) \\
+    Rede neural & \(64\) neurônios, \(\texttt{lr}=10^{-4}\) & \(\mathbf{0.17}\) \\
+  \end{tabular}
+
+  \vfill
+
+  \begin{block}{Decisão e avaliação final}
+    Escolhemos a rede neural com \(64\) neurônios e \(\texttt{lr}=10^{-4}\), pois ela teve
+    a menor perda de calibração. Só então avaliamos esse modelo no teste, obtendo,
+    por exemplo, \(\widehat{R}_{\mathrm{teste}}=0.19\). Esse é o valor reportado.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Alternativa: treino--teste e validação cruzada}
+  \vspace{0.1cm}
+
+  \small Em vez de separar treino, calibração e teste, podemos separar apenas treino e teste.
+  Dentro do treino, o \(k\)-fold faz o papel da calibração para escolher o modelo.
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.50\textwidth}
+      \textbf{Como funciona o \(k\)-fold?}
+
+      \small
+      \begin{itemize}
+        \item Dividimos o treino em \(k\) partes (folds).
+        \item Em cada rodada, treinamos em \(k-1\) partes e validamos na parte restante.
+        \item A média das \(k\) perdas escolhe a configuração; então retreinamos em todo o treino.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.44\textwidth}
+      \textbf{Vantagens}
+
+      \small
+      \begin{itemize}
+        \item Aproveita melhor os dados e reduz a dependência de um único split.
+      \end{itemize}
+
+      \textbf{Desvantagens}
+
+      \begin{itemize}
+        \item É mais caro: treinamos cada candidato \(k\) vezes.
+        \item Séries temporais ou dados agrupados exigem folds especiais, para evitar vazamento.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \small\textbf{Uso do teste:} ele continua intocado durante o \(k\)-fold e é usado uma única vez,
+  no fim, para reportar o desempenho final.
+\end{frame}
+
+\begin{frame}{Exemplo de \(k\)-fold: \(k=3\)}
+  \vspace{0.1cm}
+
+  \begin{block}{Passo a passo}
+    Dividimos o conjunto de treino em três partes: \(F_1\), \(F_2\) e \(F_3\).
+    Para cada modelo, repetimos: treinar em duas partes e validar na parte restante.
+  \end{block}
+
+  \small
+  \centering
+  \begin{tabular}{c c c c}
+    \textbf{Rodada} & \textbf{Treino} & \textbf{Calibração} & \textbf{Modelos avaliados} \\
+    \hline
+    1 & \(F_2\cup F_3\) & \(F_1\) & RF e rede neural \\
+    2 & \(F_1\cup F_3\) & \(F_2\) & RF e rede neural \\
+    3 & \(F_1\cup F_2\) & \(F_3\) & RF e rede neural \\
+  \end{tabular}
+
+  \vspace{0.25cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \textbf{Perda quadrática em cada fold}
+
+      \centering
+      \begin{tabular}{l c c c c}
+        & \(F_1\) & \(F_2\) & \(F_3\) & média \\
+        \hline
+        RF & .24 & .22 & .25 & .24 \\
+        Rede neural & .20 & .19 & .21 & \(\mathbf{.20}\) \\
+      \end{tabular}
+    \end{column}
+
+    \begin{column}{0.45\textwidth}
+      \textbf{Decisão}
+
+      A rede neural tem a menor média. Retreinamos a rede neural em
+      \(F_1\cup F_2\cup F_3\) e só então a avaliamos uma vez no conjunto de teste.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\subsectioncover{Modelos}{Escolha, complexidade e generalização}
+
+\begin{frame}{Modelos, hiperparâmetros e complexidade}
+  \begin{block}{O que vamos aprender?}
+    Agora vamos estudar modelos de ML. Todo modelo tem hiperparâmetros: escolhas definidas
+    antes do treino que controlam sua flexibilidade e complexidade.
+  \end{block}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Exemplos de hiperparâmetros}
+
+      \begin{itemize}
+        \item Floresta aleatória: profundidade das árvores e número de árvores.
+        \item Rede neural: número de camadas, neurônios e regularização.
+        \item Esses valores não são aprendidos diretamente dos dados.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Efeito na complexidade}
+
+      \begin{itemize}
+        \item Menor complexidade: modelo mais rígido, maior viés.
+        \item Maior complexidade: modelo mais flexível, maior variância.
+        \item A calibração escolhe os hiperparâmetros que melhor equilibram os dois.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Ideia principal}
+    Hiperparâmetros controlam a complexidade; a complexidade determina o equilíbrio entre
+    underfitting e overfitting.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Underfitting, overfitting e viés--variância}
+  \vspace{0.1cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      \centering
+      \begin{tikzpicture}[x=1cm,y=1cm]
+        \draw[->,navy,line width=0.8pt] (0,0) -- (5.8,0)
+          node[below left,text=navy,font=\scriptsize] {Complexidade do modelo};
+        \draw[->,navy,line width=0.8pt] (0,0) -- (0,3.8)
+          node[left,text=navy,rotate=90] {Erro};
+
+        \draw[blue,line width=1.5pt]
+          plot[smooth] coordinates {(0.1,3.15) (1.0,2.20) (2.0,1.35) (3.1,0.82) (4.2,0.54) (5.5,0.40)};
+        \draw[cyan!80!navy,line width=1.5pt]
+          plot[smooth] coordinates {(0.1,3.25) (1.0,2.15) (2.0,1.35) (2.8,1.12) (3.6,1.30) (4.5,1.85) (5.5,2.80)};
+
+        \draw[navy!45,dashed] (2.8,0) -- (2.8,1.12);
+        \node[font=\scriptsize,text=blue,anchor=west] at (3.9,0.60) {treino};
+        \node[font=\scriptsize,text=cyan!80!navy,anchor=west] at (4.45,2.15) {calibração};
+        \node[font=\scriptsize,text=navy!70,align=center] at (1.0,-0.65) {underfitting\\alto viés};
+        \node[font=\scriptsize,text=navy!70,align=center] at (4.6,-0.65) {overfitting\\alta variância};
+        \node[font=\scriptsize,text=navy,align=center] at (2.8,1.75) {melhor\\complexidade};
+      \end{tikzpicture}
+    \end{column}
+
+    \begin{column}{0.41\textwidth}
+      \textbf{Underfitting}
+
+      \begin{itemize}
+        \item Modelo simples demais para capturar o padrão.
+        \item Erro alto em treino e calibração.
+      \end{itemize}
+
+      \textbf{Overfitting}
+
+      \begin{itemize}
+        \item Modelo se ajusta a ruído do treino.
+        \item Erro de treino cai, mas o de calibração aumenta.
+      \end{itemize}
+
+      \textbf{Escolha prática}
+
+      Escolhemos a complexidade com menor erro de calibração: o equilíbrio entre viés e variância.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{OLS: regressão linear por mínimos quadrados}
+  \vspace{0.1cm}
+
+  \begin{block}{Ideia}
+    No OLS, assumimos que a média condicional da resposta é uma função linear das entradas:
+
+    \[
+      \mathbb{E}[Y\mid X=x]
+      = g_{\beta}(x)
+      = \beta_0 + \beta_1x_1 + \cdots + \beta_px_p.
+    \]
+  \end{block}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{O que o modelo representa?}
+
+      \begin{itemize}
+        \item \(x=(x_1,\ldots,x_p)\) reúne as features.
+        \item \(\beta_0\) é o intercepto; cada \(\beta_j\) descreve o efeito linear de \(x_j\).
+        \item OLS busca a melhor aproximação linear para a média de \(Y\).
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Como ajustamos?}
+
+      Com a perda quadrática, escolhemos os coeficientes que minimizam o erro no treino:
+
+      \[
+        \widehat{\beta}
+        = \arg\min_{\beta}
+        \sum_{i\in\mathrm{tr}}
+        \left(y_i-g_{\beta}(X_i)\right)^2.
+      \]
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{OLS: hiperparâmetros e uso prático}
+  \begin{block}{Ponto importante}
+    OLS puro, via \code{LinearRegression}, não tem um hiperparâmetro de regularização.
+    Sua complexidade vem principalmente das features que fornecemos ao modelo.
+  \end{block}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Controles de complexidade}
+
+      \begin{itemize}
+        \item \code{PolynomialFeatures(degree=d)}: \(d\) maior cria mais termos; viés \(\downarrow\), variância \(\uparrow\).
+        \item \code{interaction_only=True}: remove potências como \(x_j^2\); menos features, portanto viés \(\uparrow\) e variância \(\downarrow\).
+        \item Incluir transformações e interações também aumenta a capacidade do modelo.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Opções de \code{LinearRegression}}
+
+      \begin{itemize}
+        \item \code{fit_intercept=False}: força a reta a passar pela origem; pode aumentar o viés se os dados não estiverem centrados.
+        \item \code{positive=True}: impõe \(\beta_j\geq 0\); reduz flexibilidade, aumentando viés e reduzindo variância.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \small \textbf{Padronização:} não é essencial para OLS simples, mas é recomendada com termos
+  polinomiais ou escalas muito diferentes, por estabilidade e interpretação dos coeficientes.
+\end{frame}
+
+\begin{frame}{OLS com features polinomiais}
+  \vspace{0.1cm}
+
+  \begin{block}{Estendendo o modelo linear}
+    Podemos criar features como \(x^2, x^3,\ldots,x^d\). Assim, a regressão linear passa a
+    modelar curvas:
+
+    \[
+      \mathbb{E}[Y\mid X=x]
+      \approx \beta_0+\beta_1x+\beta_2x^2+\cdots+\beta_dx^d.
+    \]
+  \end{block}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Ainda é um modelo linear}
+
+      \begin{itemize}
+        \item A relação com \(x\) pode ser não linear.
+        \item O modelo continua linear nos coeficientes \(\beta_0,\ldots,\beta_d\).
+        \item Ajustamos os coeficientes com OLS, usando as novas features.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{O grau \(d\) é um hiperparâmetro}
+
+      \begin{itemize}
+        \item Grau baixo: curva rígida, maior viés e possível underfitting.
+        \item Grau alto: curva flexível, maior variância e risco de overfitting.
+        \item Escolhemos \(d\) por calibração ou validação cruzada.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exemplo simulado: escolhendo o grau \(d\)}
+  \vspace{0.1cm}
+
+  \centering
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.30\textwidth}
+      \centering\textbf{Grau \(d=1\)}
+
+      \begin{tikzpicture}[x=0.52cm,y=0.52cm]
+        \draw[->,navy] (0,0) -- (5.8,0);
+        \draw[->,navy] (0,0) -- (0,4.0);
+        \foreach \x/\y in {0.3/1.2,0.8/1.7,1.3/2.3,1.8/2.6,2.3/2.5,2.8/2.0,3.3/1.7,3.8/1.8,4.3/2.3,4.8/3.0,5.3/3.4}
+          \fill[navy] (\x,\y) circle (1.35pt);
+        \draw[blue,line width=1.4pt] (0.1,1.65) -- (5.55,2.85);
+      \end{tikzpicture}
+
+      \small Curva simples demais:\\alto viés.
+    \end{column}
+
+    \begin{column}{0.30\textwidth}
+      \centering\textbf{Grau \(d=3\)}
+
+      \begin{tikzpicture}[x=0.52cm,y=0.52cm]
+        \draw[->,navy] (0,0) -- (5.8,0);
+        \draw[->,navy] (0,0) -- (0,4.0);
+        \foreach \x/\y in {0.3/1.2,0.8/1.7,1.3/2.3,1.8/2.6,2.3/2.5,2.8/2.0,3.3/1.7,3.8/1.8,4.3/2.3,4.8/3.0,5.3/3.4}
+          \fill[navy] (\x,\y) circle (1.35pt);
+        \draw[cyan!80!navy,line width=1.4pt]
+          plot[smooth] coordinates {(0.1,1.05) (0.8,1.85) (1.6,2.55) (2.4,2.35) (3.3,1.72) (4.2,2.12) (5.55,3.55)};
+      \end{tikzpicture}
+
+      \small Boa aproximação:\\menor erro de calibração.
+    \end{column}
+
+    \begin{column}{0.30\textwidth}
+      \centering\textbf{Grau \(d=10\)}
+
+      \begin{tikzpicture}[x=0.52cm,y=0.52cm]
+        \draw[->,navy] (0,0) -- (5.8,0);
+        \draw[->,navy] (0,0) -- (0,4.0);
+        \foreach \x/\y in {0.3/1.2,0.8/1.7,1.3/2.3,1.8/2.6,2.3/2.5,2.8/2.0,3.3/1.7,3.8/1.8,4.3/2.3,4.8/3.0,5.3/3.4}
+          \fill[navy] (\x,\y) circle (1.35pt);
+        \draw[blue!60!cyan,line width=1.4pt]
+          plot[smooth] coordinates {(0.1,0.50) (0.3,1.2) (0.55,1.90) (0.8,1.7) (1.05,2.65) (1.3,2.3) (1.55,2.75) (1.8,2.6) (2.1,2.75) (2.3,2.5) (2.55,1.85) (2.8,2.0) (3.05,1.45) (3.3,1.7) (3.55,1.4) (3.8,1.8) (4.05,1.95) (4.3,2.3) (4.55,2.6) (4.8,3.0) (5.0,3.5) (5.3,3.4) (5.55,2.70)};
+      \end{tikzpicture}
+
+      \small Curva flexível demais:\\ajusta também o ruído.
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Escolha}
+    Selecionamos o grau com menor erro de calibração; neste exemplo, \(d=3\).
+  \end{block}
+\end{frame}
+
+\begin{frame}{Ridge: regularização \(L_2\)}
+  \vspace{0.1cm}
+
+  \begin{block}{Objetivo}
+    Ridge adiciona ao erro quadrático uma penalidade para coeficientes grandes:
+
+    \[
+      \widehat{\beta}^{\mathrm{ridge}}
+      = \arg\min_{\beta}\left\{
+        \sum_{i\in\mathrm{tr}} \left(y_i-g_{\beta}(X_i)\right)^2
+        + \lambda\sum_{j=1}^{p}\beta_j^2
+      \right\}.
+    \]
+  \end{block}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Efeito da penalidade}
+
+      \begin{itemize}
+        \item \(\lambda=0\): recuperamos OLS.
+        \item Quanto maior \(\lambda\), mais os coeficientes são encolhidos em direção a zero.
+        \item Reduz variância e aumenta viés de forma controlada.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Quando ajuda?}
+
+      \begin{itemize}
+        \item Quando há muitas features ou features correlacionadas.
+        \item Mantém todas as features, mas com efeitos menores e mais estáveis.
+        \item Escolhemos \(\lambda\) por calibração ou validação cruzada.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \small Normalmente, o intercepto \(\beta_0\) não é penalizado.
+\end{frame}
+
+\begin{frame}{Ridge: hiperparâmetros e uso prático}
+  \begin{block}{Principal hiperparâmetro: \code{alpha}}
+    Em \code{Ridge(alpha=...)}, \code{alpha} corresponde a \(\lambda\): valores maiores
+    aumentam a regularização \(L_2\).
+  \end{block}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Efeito sobre viés e variância}
+
+      \begin{itemize}
+        \item \code{alpha=0}: equivale a OLS.
+        \item \code{alpha} maior: coeficientes menores, viés \(\uparrow\) e variância \(\downarrow\).
+        \item \code{positive=True}: restringe \(\beta_j\geq0\), reduzindo ainda mais a flexibilidade.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Outras escolhas relevantes}
+
+      \begin{itemize}
+        \item \code{fit_intercept}: normalmente mantemos \code{True}; desativar sem centralizar os dados pode aumentar viés.
+        \item \code{solver}, \code{tol} e \code{max_iter} controlam a otimização, não a complexidade, se houver convergência.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \scriptsize \textbf{Padronização:} é crucial em Ridge; sem ela, features em escalas
+  maiores recebem uma penalização efetiva diferente. Avaliamos \code{alpha} por calibração.
+\end{frame}
+
+\begin{frame}{Lasso: regularização \(L_1\)}
+  \vspace{0.1cm}
+
+  \begin{block}{Objetivo}
+    Lasso penaliza a soma dos valores absolutos dos coeficientes:
+
+    \[
+      \widehat{\beta}^{\mathrm{lasso}}
+      = \arg\min_{\beta}\left\{
+        \sum_{i\in\mathrm{tr}} \left(y_i-g_{\beta}(X_i)\right)^2
+        + \lambda\sum_{j=1}^{p}\lvert\beta_j\rvert
+      \right\}.
+    \]
+  \end{block}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Efeito da penalidade}
+
+      \begin{itemize}
+        \item \(\lambda=0\): recuperamos OLS.
+        \item À medida que \(\lambda\) cresce, alguns coeficientes podem se tornar exatamente zero.
+        \item Reduz variância e produz um modelo esparso.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Quando ajuda?}
+
+      \begin{itemize}
+        \item Faz seleção automática de features.
+        \item Pode tornar o modelo mais simples e interpretável.
+        \item Com features muito correlacionadas, pode escolher uma e descartar as demais.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \small Assim como em Ridge, \(\lambda\) é um hiperparâmetro escolhido por calibração.
+\end{frame}
+
+\begin{frame}{Lasso: hiperparâmetros e uso prático}
+  \begin{block}{Principal hiperparâmetro: \code{alpha}}
+    Em \code{Lasso(alpha=...)}, \code{alpha} controla a penalidade \(L_1\) e, portanto,
+    o grau de esparsidade do modelo.
+  \end{block}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Efeito sobre viés e variância}
+
+      \begin{itemize}
+        \item \code{alpha=0}: aproxima OLS, mas OLS é preferível numericamente.
+        \item \code{alpha} maior: mais coeficientes ficam em zero; viés \(\uparrow\) e variância \(\downarrow\).
+        \item A seleção de features fica mais agressiva à medida que \code{alpha} aumenta.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Outras escolhas relevantes}
+
+      \begin{itemize}
+        \item \code{fit_intercept}: desativar sem centralizar pode aumentar viés.
+        \item \code{positive=True}: impõe coeficientes não negativos e reduz a flexibilidade.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \scriptsize \textbf{Padronização:} é crucial em Lasso; sem ela, a seleção de features fica enviesada
+  pela escala. \code{alpha} deve ser escolhido por calibração.
+\end{frame}
+
+\begin{frame}{KNN: estimativa pelos vizinhos mais próximos}
+  \vspace{0.1cm}
+
+  \begin{block}{Ideia}
+    Para uma nova entrada \(x\), procuramos os \(k\) pontos de treino mais próximos,
+    \(\mathcal{N}_k(x)\), e usamos suas respostas como uma estimativa local.
+  \end{block}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Regressão}
+
+      \[
+        \widehat{g}_k(x)=
+        \frac{1}{k}\sum_{i\in\mathcal{N}_k(x)}y_i
+        \approx \mathbb{E}[Y\mid X=x].
+      \]
+
+      A predição é a média local dos vizinhos.
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Classificação binária}
+
+      {\small
+      \[
+        \widehat{p}_k(x)=
+        \frac{1}{k}\sum_{i\in\mathcal{N}_k(x)}y_i
+        \approx \mathbb{P}(Y=1\mid X=x).
+      \]
+      }
+
+      A classe é definida por votação; por exemplo, classe \(1\) se \(\widehat{p}_k(x)\geq0.5\).
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Modelo não paramétrico}
+    KNN não ajusta uma única função global. Ele guarda os dados de treino e constrói uma
+    estimativa diferente em cada região do espaço de features.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Exemplo simulado: KNN em regressão}
+  \vspace{0.1cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.82cm,y=0.72cm]
+        \draw[->,navy] (0,0) -- (5.9,0) node[below,text=navy] {\(x_1\)};
+        \draw[->,navy] (0,0) -- (0,4.1) node[left,text=navy] {\(x_2\)};
+        \foreach \x/\y in {0.5/0.8,1.2/3.1,4.2/1.0,4.6/3.5,5.2/2.6}
+          \fill[navy] (\x,\y) circle (2pt);
+        \draw[cyan!70!navy,dashed,line width=1pt] (2.7,2.2) ellipse [x radius=0.9, y radius=0.9];
+        \node[font=\scriptsize,text=cyan!70!navy,anchor=south] at (2.7,3.13) {\(\mathcal{N}_3(x^*)\)};
+        \foreach \x/\y in {2.1/2.0,2.8/1.5,3.3/2.4}
+          \fill[cyan!80!navy] (\x,\y) circle (2.7pt);
+        \fill[blue] (2.7,2.2) circle (3.2pt);
+        \node[font=\scriptsize,text=blue,anchor=west] at (2.83,2.25) {\(x^*\)};
+        \node[font=\scriptsize,text=cyan!80!navy,anchor=south west] at (2.1,2.0) {\(y=1.8\)};
+        \node[font=\scriptsize,text=cyan!80!navy,anchor=north] at (2.8,1.5) {\(y=2.0\)};
+        \node[font=\scriptsize,text=cyan!80!navy,anchor=south east] at (3.3,2.4) {\(y=2.4\)};
+      \end{tikzpicture}
+    \end{column}
+
+    \begin{column}{0.42\textwidth}
+      \textbf{Passo a passo}
+
+      \begin{enumerate}
+        \item Escolhemos \(k=3\).
+        \item Os três vizinhos destacados têm \(y=(1.8,2.0,2.4)\).
+        \item Calculamos a média:
+      \end{enumerate}
+
+      \[
+        \widehat{g}_3(x^*)=
+        \frac{1.8+2.0+2.4}{3}=2.07.
+      \]
+
+      Se \(k\) fosse maior, incluiríamos pontos mais distantes e a estimativa ficaria mais suave.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{KNN: hiperparâmetros e uso prático}
+  \vspace{0.05cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Hiperparâmetros no scikit-learn}
+
+      \small
+      \begin{itemize}
+        \item \code{n_neighbors=k}: \(k\) menor deixa o modelo mais flexível: viés \(\downarrow\), variância \(\uparrow\). \(k\) maior faz o oposto.
+        \item \code{weights='distance'}: dá mais peso aos vizinhos próximos; aumenta a flexibilidade e pode aumentar a variância.
+        \item \code{metric} e \code{p}: definem a noção de distância; devem refletir o domínio.
+      \end{itemize}
+
+      \textbf{Padronização}
+
+      \small É crucial: KNN depende de distâncias. Sem padronizar, uma feature de escala maior pode dominar os vizinhos.
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Vantagens e quando usar}
+
+      \small
+      \begin{itemize}
+        \item Simples, não paramétrico e capaz de capturar relações locais não lineares.
+        \item Bom para poucos atributos, dados densos e quando há exemplos parecidos perto de cada consulta.
+      \end{itemize}
+
+      \textbf{Limitações e quando evitar}
+
+      \begin{itemize}
+        \item Sofre com alta dimensionalidade, features irrelevantes e regiões pouco povoadas.
+        \item Exige memória e pode ser lento para prever em bases grandes; é sensível a escala e outliers.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \small Escolhemos \code{n_neighbors}, \code{weights} e a métrica por calibração ou validação cruzada.
+\end{frame}
+
+\begin{frame}{Árvore de decisão: estimativa por regiões}
+  \vspace{0.1cm}
+
+  \begin{block}{Ideia}
+    A árvore divide o espaço de features em regiões \(R_1,\ldots,R_M\) usando regras como
+    \(x_j\leq c\). Em cada folha, ela faz uma predição constante.
+  \end{block}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Regressão}
+
+      Para \(x\in R_m\), a folha usa:
+
+      \[
+        \widehat{g}(x)=
+        \frac{1}{n_m}\sum_{i:X_i\in R_m}y_i
+        \approx \mathbb{E}[Y\mid X=x].
+      \]
+
+      É a média dos alvos que caíram naquela região.
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Classificação binária}
+
+      Para \(x\in R_m\), a folha estima:
+
+      {\small
+      \[
+        \widehat{p}(x)=
+        \frac{1}{n_m}\sum_{i:X_i\in R_m}y_i
+        \approx \mathbb{P}(Y=1\mid X=x).
+      \]
+      }
+
+      A classe é definida pela proporção majoritária na folha.
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \small \textbf{Aprendizado:} \(n_m\) é o número de observações na folha. A árvore escolhe cortes
+  que reduzem erro quadrático (regressão) ou impureza, como Gini (classificação).
+\end{frame}
+
+\begin{frame}{Exemplo simulado: árvore em duas dimensões}
+  \vspace{0.1cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.72cm,y=0.62cm]
+        \fill[cyan!12] (0,0) rectangle (3,2.5);
+        \fill[blue!12] (0,2.5) rectangle (3,4.2);
+        \fill[blue!10] (3,0) rectangle (5.8,1.5);
+        \fill[cyan!18] (3,1.5) rectangle (5.8,4.2);
+        \draw[->,navy] (0,0) -- (6.1,0) node[below,text=navy] {\(x_1\)};
+        \draw[->,navy] (0,0) -- (0,4.4) node[left,text=navy] {\(x_2\)};
+        \draw[navy!70,line width=1pt] (3,0) -- (3,4.2);
+        \draw[navy!70,line width=1pt] (0,2.5) -- (3,2.5);
+        \draw[navy!70,line width=1pt] (3,1.5) -- (5.8,1.5);
+        \node[font=\scriptsize,text=navy] at (1.5,1.25) {\(\widehat{y}=1.2\)};
+        \node[font=\scriptsize,text=navy] at (1.5,3.35) {\(\widehat{y}=2.0\)};
+        \node[font=\scriptsize,text=navy] at (4.4,0.75) {\(\widehat{y}=1.7\)};
+        \node[font=\scriptsize,text=navy] at (4.4,2.85) {\(\widehat{y}=2.4\)};
+        \fill[blue] (4.2,2.4) circle (3.2pt);
+        \node[font=\scriptsize,text=blue,anchor=west] at (4.32,2.48) {\(x^*\)};
+      \end{tikzpicture}
+    \end{column}
+
+    \begin{column}{0.42\textwidth}
+      \textbf{Caminho de \(x^*\)}
+
+      \begin{enumerate}
+        \item \(x_1^*=4.2>3\): seguimos para a direita.
+        \item \(x_2^*=2.4>1.5\): seguimos para cima.
+        \item \(x^*\) cai na folha com \(\widehat{y}=2.4\).
+      \end{enumerate}
+
+      A superfície prevista é formada por degraus: cada região recebe uma constante diferente.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Árvore: hiperparâmetros e uso prático}
+  \vspace{0.05cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Hiperparâmetros no scikit-learn}
+
+      \small
+      \begin{itemize}
+        \item \code{max_depth}: maior profundidade cria mais folhas; viés \(\downarrow\), variância \(\uparrow\).
+        \item \code{min_samples_split} e \code{min_samples_leaf}: valores maiores impedem folhas pequenas; viés \(\uparrow\), variância \(\downarrow\).
+        \item \code{ccp_alpha}: controla poda; valor maior simplifica a árvore e reduz variância.
+      \end{itemize}
+
+      \textbf{Padronização}
+
+      \small Não é necessária: os cortes dependem da ordem das features, não de sua escala. Transformações monotônicas preservam os cortes equivalentes.
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Vantagens e quando usar}
+
+      \small
+      \begin{itemize}
+        \item Interpretável, captura não linearidades e interações sem criar features manualmente.
+        \item Boa escolha para relações com regras e efeitos por faixas de valores.
+      \end{itemize}
+
+      \textbf{Limitações e quando evitar}
+
+      \begin{itemize}
+        \item Árvores profundas têm alta variância e mudam muito com pequenas alterações nos dados.
+        \item Em regressão, não extrapolam além dos valores vistos; fronteiras são em degraus.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \small Escolhemos profundidade, tamanhos mínimos e poda por calibração ou validação cruzada.
+\end{frame}
+
+\begin{frame}{Bagging: média de árvores bootstrap}
+  \begin{block}{Problema da árvore individual}
+    Árvores profundas têm baixo viés, mas alta variância: pequenas mudanças nos dados podem
+    produzir cortes e previsões muito diferentes.
+  \end{block}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Como Bagging funciona?}
+
+      \footnotesize
+      \begin{itemize}
+        \item Criamos \(B\) amostras bootstrap: sorteios com reposição de \(n\) observações; algumas repetem e outras ficam de fora.
+        \item Treinamos uma árvore \(T_b\) em cada amostra.
+        \item Em regressão, usamos a média das previsões:
+      \end{itemize}
+
+      \[
+        \widehat{g}_{\mathrm{bag}}(x)=\frac{1}{B}\sum_{b=1}^{B}T_b(x).
+      \]
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{O que melhora?}
+
+      \begin{itemize}
+        \item A média suaviza as variações das árvores individuais.
+        \item Reduz variância com pouca alteração no viés.
+      \end{itemize}
+
+      \textbf{Problema restante}
+
+      Árvores treinadas em dados parecidos ainda podem ser correlacionadas e cometer erros semelhantes.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exemplo simulado: Bagging reduz variância}
+  \vspace{0.1cm}
+
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[draw=blue,rounded corners,minimum width=2.4cm,minimum height=1.2cm,align=center,text=navy] (d1) at (0,2.2) {Bootstrap 1\\árvore \(T_1\)};
+    \node[draw=blue,rounded corners,minimum width=2.4cm,minimum height=1.2cm,align=center,text=navy] (d2) at (0,0.5) {Bootstrap 2\\árvore \(T_2\)};
+    \node[draw=blue,rounded corners,minimum width=2.4cm,minimum height=1.2cm,align=center,text=navy] (d3) at (0,-1.2) {Bootstrap 3\\árvore \(T_3\)};
+    \node[draw=cyan!80!navy,rounded corners,minimum width=2.3cm,minimum height=0.8cm,align=center,text=navy] (p1) at (4,2.2) {\(T_1(x^*)=1.5\)};
+    \node[draw=cyan!80!navy,rounded corners,minimum width=2.3cm,minimum height=0.8cm,align=center,text=navy] (p2) at (4,0.5) {\(T_2(x^*)=2.7\)};
+    \node[draw=cyan!80!navy,rounded corners,minimum width=2.3cm,minimum height=0.8cm,align=center,text=navy] (p3) at (4,-1.2) {\(T_3(x^*)=2.1\)};
+    \draw[->,navy] (d1) -- (p1);
+    \draw[->,navy] (d2) -- (p2);
+    \draw[->,navy] (d3) -- (p3);
+    \node[draw=blue,fill=blue!10,rounded corners,minimum width=3.2cm,minimum height=1.2cm,align=center,text=navy] (avg) at (8,0.5) {Média\\\(\widehat{g}_{\mathrm{bag}}(x^*)=2.1\)};
+    \draw[->,navy] (p1.east) -- (avg.north west);
+    \draw[->,navy] (p2.east) -- (avg.west);
+    \draw[->,navy] (p3.east) -- (avg.south west);
+  \end{tikzpicture}
+
+  \vfill
+
+  \begin{block}{Leitura}
+    Cada árvore é instável, mas a média é mais estável. Quanto menos correlacionadas forem as árvores,
+    maior a redução de variância.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Bagging: hiperparâmetros e uso prático}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Hiperparâmetros no scikit-learn}
+
+      \small
+      \begin{itemize}
+        \item \code{n_estimators}: mais árvores reduzem variância até estabilizar, com maior custo.
+        \item \code{max_samples}: amostras menores aumentam diversidade, mas podem aumentar viés.
+        \item \code{bootstrap}: define se cada estimador usa amostra com reposição.
+        \item A complexidade de cada árvore vem do estimador base, como \code{max_depth}.
+      \end{itemize}
+
+      \textbf{Padronização}
+
+      \small Não é necessária quando o estimador base é uma árvore.
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Vantagens e quando usar}
+
+      \small
+      \begin{itemize}
+        \item Reduz a alta variância de estimadores instáveis, como árvores profundas.
+        \item É paralelizável e funciona bem como melhoria direta de uma árvore.
+      \end{itemize}
+
+      \textbf{Limitações}
+
+      \begin{itemize}
+        \item Árvores correlacionadas limitam o ganho da média.
+        \item Perde interpretabilidade em relação a uma árvore e aumenta custo de memória.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \scriptsize Escolhemos o número de árvores, tamanho da amostra e complexidade do estimador base por calibração.
+\end{frame}
+
+\begin{frame}{Random Forest: Bagging com features aleatórias}
+  \begin{block}{O que Random Forest resolve?}
+    Bagging reduz a variância das árvores, mas elas podem continuar correlacionadas se todas escolhem
+    a mesma feature forte nos primeiros cortes. Random Forest reduz essa correlação.
+  \end{block}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Mecanismo}
+
+      \begin{itemize}
+        \item Para cada árvore, usamos uma amostra bootstrap.
+        \item Em cada nó, sorteamos apenas um subconjunto de features candidatas.
+        \item A árvore escolhe o melhor corte somente dentro desse subconjunto.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Resultado}
+
+      \begin{itemize}
+        \item As árvores ficam mais diversas e menos correlacionadas.
+        \item A média reduz mais variância do que em Bagging simples.
+        \item Pode aumentar um pouco o viés de cada árvore, mas melhora a generalização do conjunto.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  {\small
+  \[
+    \widehat{g}_{\mathrm{RF}}(x)=\frac{1}{B}\sum_{b=1}^{B}T_b^{\mathrm{RF}}(x).
+  \]
+  }
+\end{frame}
+
+\begin{frame}{Exemplo simulado: de Bagging a Random Forest}
+  \vspace{0.1cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \centering\textbf{Bagging}
+
+      \begin{tikzpicture}[x=0.85cm,y=0.7cm]
+        \foreach \y in {2.6,1.4,0.2} {
+          \draw[blue,line width=1.3pt] (0,\y) -- (3.4,\y);
+          \node[anchor=west,font=\scriptsize,text=navy] at (0,\y+0.18) {raiz: \(x_1\leq c\)};
+        }
+        \node[align=center,font=\small,text=navy] at (1.7,-0.7) {Mesma feature forte\\\(\Rightarrow\) árvores correlacionadas};
+      \end{tikzpicture}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \centering\textbf{Random Forest}
+
+      \begin{tikzpicture}[x=0.85cm,y=0.7cm]
+        \draw[cyan!80!navy,line width=1.3pt] (0,2.6) -- (3.4,2.6);
+        \node[anchor=west,font=\scriptsize,text=navy] at (0,2.78) {raiz: \(x_1\leq c\)};
+        \draw[cyan!80!navy,line width=1.3pt] (0,1.4) -- (3.4,1.4);
+        \node[anchor=west,font=\scriptsize,text=navy] at (0,1.58) {raiz: \(x_2\leq c\)};
+        \draw[cyan!80!navy,line width=1.3pt] (0,0.2) -- (3.4,0.2);
+        \node[anchor=west,font=\scriptsize,text=navy] at (0,0.38) {raiz: \(x_3\leq c\)};
+        \node[align=center,font=\small,text=navy] at (1.7,-0.7) {Features sorteadas\\\(\Rightarrow\) árvores menos correlacionadas};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Conclusão}
+    Random Forest mantém o bootstrap do Bagging e adiciona aleatoriedade nas features para tornar a média mais eficiente.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Random Forest: hiperparâmetros e uso prático}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Hiperparâmetros no scikit-learn}
+
+      \small
+      \begin{itemize}
+        \item \code{n_estimators}: mais árvores reduzem variância até estabilizar.
+        \item \code{max_features}: menos features por corte reduz correlação; pode elevar viés e reduzir variância.
+        \item \code{max_depth}, \code{min_samples_leaf} e \code{ccp_alpha} controlam a complexidade das árvores.
+        \item \code{bootstrap} e \code{max_samples} controlam a amostragem das observações.
+      \end{itemize}
+
+      \textbf{Padronização}
+
+      \small Não é necessária: os cortes de árvores não dependem da escala das features.
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Vantagens e quando usar}
+
+      \small
+      \begin{itemize}
+        \item Forte baseline para dados tabulares, com não linearidades e interações.
+        \item Geralmente generaliza melhor e é mais estável que uma árvore única.
+        \item Fornece importância natural das features pela redução acumulada da impureza.
+      \end{itemize}
+
+      \textbf{Limitações}
+
+      \begin{itemize}
+        \item Menos interpretável, mais lento e mais pesado que uma árvore individual.
+        \item Em regressão, não extrapola; pode ser superado por boosting em alguns problemas tabulares.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \scriptsize Escolhemos \code{max_features}, número de árvores e complexidade por calibração ou validação cruzada.
+\end{frame}
+
+\begin{frame}{Extra Trees: aleatoriedade adicional nos cortes}
+  \begin{block}{Da Random Forest para Extra Trees}
+    Random Forest sorteia features e busca o melhor limiar entre elas. Extra Trees também
+    sorteia as features, mas usa limiares aleatórios para criar cortes ainda mais diversos.
+  \end{block}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{O que muda?}
+
+      \begin{itemize}
+        \item RF: para cada feature candidata, procura o melhor limiar.
+        \item Extra Trees: sorteia limiares e escolhe o melhor entre esses cortes aleatórios.
+        \item Por padrão, \code{bootstrap=False}: cada árvore pode usar toda a amostra.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Efeito}
+
+      \begin{itemize}
+        \item Árvores ainda menos correlacionadas \(\Rightarrow\) menor variância do conjunto.
+        \item Cada árvore é um pouco menos otimizada \(\Rightarrow\) viés pode aumentar.
+        \item A média das árvores compensa a instabilidade dos cortes aleatórios.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  {\small
+  \[
+    \widehat{g}_{\mathrm{ET}}(x)=\frac{1}{B}\sum_{b=1}^{B}T_b^{\mathrm{extra}}(x).
+  \]
+  }
+\end{frame}
+
+\begin{frame}{Exemplo simulado: limiares em RF e Extra Trees}
+  \vspace{0.1cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \centering\textbf{Random Forest}
+
+      \begin{tikzpicture}[x=0.9cm,y=0.75cm]
+        \draw[->,navy] (0,0) -- (4.2,0) node[below] {\(x_1\)};
+        \draw[->,navy] (0,0) -- (0,3.1) node[left] {\(x_2\)};
+        \draw[blue,line width=1.4pt] (2.15,0) -- (2.15,2.9);
+        \node[font=\scriptsize,text=blue,anchor=south] at (2.15,2.9) {melhor limiar \(c^*\)};
+        \node[font=\small,text=navy,align=center] at (2.1,-0.9) {Corte escolhido por\\otimização local};
+      \end{tikzpicture}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \centering\textbf{Extra Trees}
+
+      \begin{tikzpicture}[x=0.9cm,y=0.75cm]
+        \draw[->,navy] (0,0) -- (4.2,0) node[below] {\(x_1\)};
+        \draw[->,navy] (0,0) -- (0,3.1) node[left] {\(x_2\)};
+        \foreach \x in {0.9,1.8,3.0} \draw[cyan!80!navy,dashed,line width=1pt] (\x,0) -- (\x,2.9);
+        \draw[cyan!80!navy,line width=1.5pt] (1.8,0) -- (1.8,2.9);
+        \node[font=\scriptsize,text=cyan!80!navy,anchor=south] at (1.8,2.9) {limiar sorteado};
+        \node[font=\small,text=navy,align=center] at (2.1,-0.9) {Cortes aleatórios\\aumentam a diversidade};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Leitura}
+    Com muitas árvores, os cortes aleatórios são suavizados pela média; o ganho vem da menor correlação entre árvores.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Extra Trees: hiperparâmetros e uso prático}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Hiperparâmetros no scikit-learn}
+
+      \small
+      \begin{itemize}
+        \item \code{n_estimators}: mais árvores reduzem variância até estabilizar.
+        \item \code{max_features}: menos features por nó aumenta diversidade; pode elevar viés e reduzir variância.
+        \item \code{max_depth}, \code{min_samples_leaf} e \code{ccp_alpha} regulam a complexidade das árvores.
+        \item \code{bootstrap}: habilita bootstrap; o padrão de Extra Trees é \code{False}.
+      \end{itemize}
+
+      \textbf{Padronização}
+
+      \small Não é necessária: árvores continuam baseadas em limiares das features.
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Vantagens e quando usar}
+
+      \small
+      \begin{itemize}
+        \item Ensemble rápido e robusto para dados tabulares com relações não lineares.
+        \item Útil quando queremos reduzir correlação e variância sem ajustar muitos detalhes.
+      \end{itemize}
+
+      \textbf{Limitações}
+
+      \begin{itemize}
+        \item Menos interpretável que uma árvore e pode introduzir viés maior que RF.
+        \item Em regressão, não extrapola; continua exigindo memória e várias árvores para prever.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \scriptsize Escolhemos número de árvores, features por nó e complexidade por calibração ou validação cruzada.
+\end{frame}
+
+\begin{frame}{Gradient Boosting: correção sequencial de erros}
+  \vspace{0.1cm}
+
+  \begin{block}{Ideia}
+    Em vez de treinar árvores independentes e fazer a média, Gradient Boosting constrói um
+    modelo aditivo: cada nova árvore tenta corrigir os resíduos deixados pelo conjunto anterior.
+  \end{block}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Em regressão com erro quadrático}
+
+      \begin{itemize}
+        \item Começamos com uma previsão simples \(g_0\), como a média de \(Y\).
+        \item No estágio \(m\), calculamos resíduos \(r_i=y_i-g_{m-1}(X_i)\).
+        \item Ajustamos uma árvore \(h_m\) aos resíduos.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Atualização}
+
+      \[
+        g_m(x)=g_{m-1}(x)+\eta h_m(x),
+      \]
+
+      onde \(\eta\) é a taxa de aprendizado. Cada árvore reduz o erro que ainda restou; em
+      classificação, o princípio é o mesmo, usando o gradiente da perda logística.
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Diferença para Random Forest}
+    RF reduz variância pela média de árvores paralelas; Gradient Boosting reduz viés ao corrigir
+    erros sequencialmente.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Exemplo simulado: estágios do Gradient Boosting}
+  \vspace{0.1cm}
+
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[draw=blue,rounded corners,minimum width=2.7cm,minimum height=1.1cm,align=center,text=navy] (g0) at (0,1.3) {Modelo inicial\\\(g_0(x^*)=2.0\)};
+    \node[draw=cyan!80!navy,rounded corners,minimum width=2.7cm,minimum height=1.4cm,align=center,text=navy] (h1) at (4,1.3) {Árvore 1\\resíduos\\\(\eta h_1(x^*)=+0.5\)};
+    \node[draw=cyan!80!navy,rounded corners,minimum width=2.7cm,minimum height=1.4cm,align=center,text=navy] (h2) at (8,1.3) {Árvore 2\\novos resíduos\\\(\eta h_2(x^*)=-0.2\)};
+    \draw[->,navy] (g0) -- (h1);
+    \draw[->,navy] (h1) -- (h2);
+    \node[draw=blue,fill=blue!10,rounded corners,minimum width=4.0cm,minimum height=1.0cm,align=center,text=navy] (final) at (4,-1.0) {Previsão final\\\(g_2(x^*)=2.0+0.5-0.2=2.3\)};
+    \draw[->,navy] (h2.south) -- (final.east);
+  \end{tikzpicture}
+
+  \vfill
+
+  \begin{block}{Leitura}
+    Árvores pequenas fazem correções graduais. Muitas correções podem aprender padrões úteis,
+    mas também podem começar a ajustar ruído.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Gradient Boosting: hiperparâmetros e uso prático}
+  \vspace{0.05cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Hiperparâmetros no scikit-learn}
+
+      \small
+      \begin{itemize}
+        \item \code{n_estimators}: mais estágios reduzem viés, mas podem aumentar variância.
+        \item \code{learning_rate}: \(\eta\) menor exige mais árvores e regulariza cada correção.
+        \item \code{max_depth}, \code{min_samples_leaf} e \code{ccp_alpha} controlam cada árvore base.
+        \item \code{subsample<1.0} introduz aleatoriedade e pode reduzir variância.
+      \end{itemize}
+
+      \textbf{Padronização}
+
+      \small Não é necessária: as árvores usam cortes por limiares, não distâncias.
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Vantagens e quando usar}
+
+      \small
+      \begin{itemize}
+        \item Muito forte em dados tabulares, aprendendo não linearidades e interações complexas.
+        \item Pode alcançar baixo viés com árvores rasas e muitas etapas bem regularizadas.
+      \end{itemize}
+
+      \textbf{Limitações}
+
+      \begin{itemize}
+        \item Treino sequencial: mais lento e menos paralelizável que RF.
+        \item Sensível a hiperparâmetros; muitos estágios ou taxa alta podem causar overfitting.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \small Escolhemos taxa de aprendizado, número de estágios e complexidade por calibração ou validação cruzada.
+\end{frame}
+
+\begin{frame}{SVM: margem em classificação e tolerância em regressão}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Classificação: SVC}
+
+      \begin{itemize}
+        \item Procura uma fronteira que separe as classes com a maior margem possível.
+        \item Os pontos próximos da fronteira são os vetores de suporte; eles determinam a solução.
+        \item Com kernels, a fronteira pode ser não linear no espaço original.
+      \end{itemize}
+
+      \[
+        f(x)=\sum_{i\in\mathrm{SV}}\alpha_i y_i K(x_i,x)+b.
+      \]
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Regressão: SVR}
+
+      \begin{itemize}
+        \item Procura uma função com um tubo de largura \(2\epsilon\).
+        \item Erros dentro do tubo não recebem penalidade.
+        \item Pontos fora do tubo são vetores de suporte e ajustam a curva.
+      \end{itemize}
+
+      \[
+        \ell_\epsilon(y,\widehat{y})=
+        \max\{0,\lvert y-\widehat{y}\rvert-\epsilon\}.
+      \]
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{Ideia comum}
+    \small SVM controla a complexidade por margem, regularização e kernel, buscando uma solução definida
+    principalmente pelos pontos mais informativos.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Exemplo simulado: margem e tubo \(\epsilon\)}
+  \vspace{0.1cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \centering\textbf{SVC}
+
+      \begin{tikzpicture}[x=0.65cm,y=0.65cm]
+        \draw[->,navy] (0,0) -- (4.6,0);
+        \draw[->,navy] (0,0) -- (0,4.2);
+        \draw[navy,line width=1.4pt] (0.5,0.6) -- (4.1,3.7);
+        \draw[navy!50,dashed] (0.2,1.3) -- (3.5,4.1);
+        \draw[navy!50,dashed] (1.0,0.1) -- (4.5,3.1);
+        \foreach \x/\y in {0.7/2.8,1.2/3.5,1.7/3.0} \fill[blue] (\x,\y) circle (2.2pt);
+        \foreach \x/\y in {2.7/0.7,3.3/1.2,3.8/0.8} \fill[cyan!80!navy] (\x,\y) circle (2.2pt);
+        \draw[blue,line width=1pt] (1.2,3.5) circle (4pt);
+        \draw[cyan!80!navy,line width=1pt] (2.7,0.7) circle (4pt);
+        \node[font=\scriptsize,text=navy] at (2.5,3.95) {margem máxima};
+      \end{tikzpicture}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \centering\textbf{SVR}
+
+      \begin{tikzpicture}[x=0.65cm,y=0.65cm]
+        \draw[->,navy] (0,0) -- (4.6,0);
+        \draw[->,navy] (0,0) -- (0,4.2);
+        \draw[navy,line width=1.4pt] plot[smooth] coordinates {(0.2,1.0) (1.2,1.5) (2.2,2.0) (3.2,2.6) (4.2,3.0)};
+        \draw[navy!50,dashed] plot[smooth] coordinates {(0.2,1.45) (1.2,1.95) (2.2,2.45) (3.2,3.05) (4.2,3.45)};
+        \draw[navy!50,dashed] plot[smooth] coordinates {(0.2,0.55) (1.2,1.05) (2.2,1.55) (3.2,2.15) (4.2,2.55)};
+        \foreach \x/\y in {0.5/1.0,1.0/1.4,1.8/2.0,2.6/2.1,3.4/3.2,4.0/2.9} \fill[blue] (\x,\y) circle (2pt);
+        \draw[cyan!80!navy,line width=1pt] (3.4,3.2) circle (4pt);
+        \node[font=\scriptsize,text=navy] at (3.7,3.8) {tubo \(\epsilon\)};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \small Pontos circulados são vetores de suporte: os mais importantes para definir a fronteira ou a curva.
+\end{frame}
+
+\begin{frame}{SVM: hiperparâmetros e uso prático}
+  \vspace{0.05cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Hiperparâmetros no scikit-learn}
+
+      \small
+      \begin{itemize}
+        \item \code{C}: maior \(C\) penaliza mais erros; viés \(\downarrow\), variância \(\uparrow\).
+        \item \code{kernel}: define a forma da fronteira; \code{rbf} permite não linearidade.
+        \item \code{gamma} (RBF): maior torna a influência mais local; viés \(\downarrow\), variância \(\uparrow\).
+        \item Em SVR, \code{epsilon} maior amplia o tubo; viés \(\uparrow\), variância \(\downarrow\).
+      \end{itemize}
+
+      \textbf{Padronização}
+
+      \small É crucial: margens, kernels e distâncias dependem da escala das features.
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Vantagens e quando usar}
+
+      \small
+      \begin{itemize}
+        \item Eficaz em dados de dimensão moderada, especialmente com fronteiras complexas e poucos exemplos.
+        \item A solução depende só de vetores de suporte e pode ser compacta.
+      \end{itemize}
+
+      \textbf{Limitações}
+
+      \begin{itemize}
+        \item Treino pode ficar caro em bases grandes; exige boa escolha de \(C\), kernel e \code{gamma}.
+        \item Menos interpretável e não fornece probabilidades calibradas por padrão em SVC.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \small Escolhemos \(C\), kernel, \code{gamma} e \code{epsilon} por calibração ou validação cruzada.
+\end{frame}
+
+\sectioncover{Avaliação}{Como medir se um modelo realmente é útil}
+
+\subsectioncover{Métricas de classificação}{Métricas para decisões, probabilidades e classes desbalanceadas}
+
+\begin{frame}{Acurácia: simples, mas pode enganar}
+  \vspace{0.1cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \textbf{Definição}
+
+      A acurácia é a fração de previsões corretas:
+
+      \[
+        \mathrm{Acc}=\frac{TP+TN}{TP+TN+FP+FN}.
+      \]
+
+      \begin{itemize}
+        \item É intuitiva e funciona bem quando as classes têm frequências e custos semelhantes.
+        \item Resume tudo em uma única proporção de acertos.
+      \end{itemize}
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{Problema: classe desbalanceada}
+
+      \small Suponha 1.000 pacientes, dos quais apenas 20 têm a doença. Um modelo que sempre prevê \emph{sem doença} alcança
+
+      \[
+        \frac{980}{1000}=98\% \quad \text{de acurácia},
+      \]
+
+      mas encontra \textbf{zero} casos positivos.
+
+      \begin{block}{Pergunta certa}
+        Além de acertar no total, quantos positivos encontramos e quão confiáveis são os alertas?
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Matriz de confusão: de onde vêm os acertos e erros?}
+  \centering
+  \renewcommand{\arraystretch}{1.45}
+  \begin{tabular}{c|c|c}
+    & \multicolumn{2}{c}{\textbf{Classe verdadeira}} \\
+    \textbf{Predição} & Positiva & Negativa \\ \hline
+    Positiva & \cellcolor{cyan!25}\textbf{TP} & \cellcolor{blue!15}\textbf{FP} \\
+    Negativa & \cellcolor{blue!15}\textbf{FN} & \cellcolor{cyan!25}\textbf{TN}
+  \end{tabular}
+
+  \vspace{0.35cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{TP}: detectou corretamente um positivo.
+        \item \textbf{TN}: descartou corretamente um negativo.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{FP}: falso alarme (predisse positivo, mas não era).
+        \item \textbf{FN}: perdeu um positivo que importava encontrar.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \small A matriz torna explícito qual tipo de erro o modelo comete -- e permite escolher a métrica adequada ao problema.
+\end{frame}
+
+\begin{frame}{Da probabilidade à classe: escolhendo o corte}
+  \vspace{0.1cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      Muitos classificadores produzem uma probabilidade estimada
+      \[
+        \widehat{p}(x)=\widehat{\mathbb{P}}(Y=1\mid X=x).
+      \]
+
+      Para obter uma classe, escolhemos um corte \(t\):
+      \[
+        \widehat{y}_t(x)=\mathbf{1}\!\left\{\widehat{p}(x)\geq t\right\}.
+      \]
+
+      \small O valor \(t=0{,}5\) é apenas uma convenção -- não uma regra universal.
+    \end{column}
+
+    \begin{column}{0.47\textwidth}
+      \textbf{O corte decide o compromisso}
+
+      \begin{itemize}
+        \item \textbf{Corte menor}: mais exemplos viram positivos; recall tende a subir e precisão a cair.
+        \item \textbf{Corte maior}: alertas são mais seletivos; precisão tende a subir e recall a cair.
+      \end{itemize}
+
+      \begin{block}{Como escolher?}
+        Use o conjunto de calibração e os custos do problema. Em triagem médica, perder um caso (FN) pode ser bem mais caro que um falso alarme (FP).
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Precisão, recall e F1: qual erro importa mais?}
+  \vspace{0.05cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.30\textwidth}
+      \textbf{Precisão}
+
+      \[
+        \frac{TP}{TP+FP}
+      \]
+
+      Entre os alertas positivos, quantos eram corretos?
+
+      \small Sozinha não basta: prever positivo raramente pode dar alta precisão e ainda perder muitos casos.
+    \end{column}
+    \begin{column}{0.30\textwidth}
+      \textbf{Recall}
+
+      \[
+        \frac{TP}{TP+FN}
+      \]
+
+      Entre os positivos reais, quantos foram encontrados?
+
+      \small Sozinho não basta: prever tudo como positivo obtém recall de 100\%, com muitos falsos alarmes.
+    \end{column}
+    \begin{column}{0.30\textwidth}
+      \textbf{F1-score}
+
+      \[
+        F_1=2\frac{P\cdot R}{P+R}
+      \]
+
+      Média harmônica: só é alta quando \textbf{ambos} são altos.
+
+      \small Útil para balancear FP e FN, sobretudo com classes desbalanceadas.
+    \end{column}
+  \end{columns}
+
+  \vfill
+
+  \begin{block}{O limiar muda o compromisso}
+    Diminuir o limiar costuma aumentar recall e reduzir precisão; elevar o limiar faz o oposto.
+  \end{block}
+\end{frame}
+
+\begin{frame}{ROC e AUC: avaliar todos os limiares}
+  \vspace{0.05cm}
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.85cm,y=0.85cm]
+        \draw[->,navy] (0,0) -- (4.5,0);
+        \draw[->,navy] (0,0) -- (0,3.7);
+        \node[below,font=\scriptsize] at (2.25,-0.1) {FPR};
+        \node[left,font=\scriptsize] at (-0.08,1.85) {TPR};
+        \draw[navy!45,dashed] (0,0) -- (4.0,3.35);
+        \draw[blue,line width=1.8pt] plot[smooth] coordinates {(0,0) (0.28,1.25) (0.75,2.05) (1.45,2.55) (2.45,2.88) (4.0,3.35)};
+        \node[font=\scriptsize,text=blue] at (1.45,1.75) {curva ROC};
+        \node[font=\scriptsize,text=navy!65] at (3.0,1.25) {aleatório};
+      \end{tikzpicture}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \textbf{Curva ROC}
+
+      Para cada limiar, plota
+      \[
+        \begin{aligned}
+          \mathrm{TPR}&=\frac{TP}{TP+FN},\\[-2pt]
+          \mathrm{FPR}&=\frac{FP}{FP+TN}.
+        \end{aligned}
+      \]
+
+      \textbf{AUC} é a área sob a curva: a probabilidade de o modelo ranquear um positivo acima de um negativo aleatório.
+
+      \small AUC próxima de 1 é boa; 0,5 equivale ao acaso. ROC--AUC mede ordenação, mas não escolhe o limiar nem incorpora custos de erro.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
