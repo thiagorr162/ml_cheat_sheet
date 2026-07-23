@@ -9,3 +9,5 @@ __pycache__/
 /models/*
 /reports/*
 /checkpoints/*
+
+!/data/raw.csv
